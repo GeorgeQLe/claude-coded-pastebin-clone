@@ -1,4 +1,5 @@
-import { boolean, pgTable, timestamp, text } from "drizzle-orm/pg-core";
+import { boolean, pgTable, timestamp, text, uuid } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -45,3 +46,27 @@ export const verification = pgTable("verification", {
 	createdAt: timestamp('created_at'),
 	updatedAt: timestamp('updated_at')
 });
+
+export const paste = pgTable("paste", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	userId: text("user_id").notNull().references(() => user.id, { onDelete: 'cascade' }),
+	title: text("title"),
+	content: text("content").notNull(),
+	language: text("language").default("text"),
+	expiresAt: timestamp("expires_at"),
+	isPublic: boolean("is_public").notNull().default(true),
+	createdAt: timestamp("created_at").notNull().defaultNow(),
+	updatedAt: timestamp("updated_at").notNull().defaultNow()
+});
+
+// Relations
+export const userRelations = relations(user, ({ many }) => ({
+	pastes: many(paste),
+}));
+
+export const pasteRelations = relations(paste, ({ one }) => ({
+	user: one(user, {
+		fields: [paste.userId],
+		references: [user.id],
+	}),
+}));

@@ -1,110 +1,240 @@
-# G Can Build - Walkthrough Starter Template
+# Paste, Link, & Send 🚀
 
-Welcome to the G Can Build Walkthrough starter template! This repository serves as the foundation for the YouTube walkthrough series where we explore building and deploying modern web applications. Link to the YT Channel: https://www.youtube.com/@GeorgeLe
+A modern, feature-rich pastebin clone built with Next.js 15, React 19, and a comprehensive tech stack. Share code snippets, notes, and text instantly with beautiful syntax highlighting, privacy controls, and seamless collaboration features.
+
+**✨ [View Live Demo](https://your-domain.com/demo) | [Try It Now](https://your-domain.com)**
+
+> Built with ❤️ by G Le as part of the G Can Build YouTube channel series: https://www.youtube.com/@GeorgeLe
 
 ## 🚀 Tech Stack
 
-This project is built with a modern, production-ready tech stack:
+- **Framework**: [Next.js 15](https://nextjs.org/) with React 19 and App Router
+- **API Layer**: [tRPC](https://trpc.io) for end-to-end type-safe APIs
+- **Database**: [NeonDB](https://neon.tech/) (Serverless Postgres) with [Drizzle ORM](https://orm.drizzle.team/)
+- **Authentication**: [Better Auth](https://www.better-auth.com/) with GitHub and Google OAuth
+- **State Management**: [TanStack Query](https://tanstack.com/query) (React Query)
+- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) v4
+- **Type Safety**: [TypeScript](https://www.typescriptlang.org/)
+- **Syntax Highlighting**: [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Utilities**: date-fns, zod, clsx, and more
 
-- **Framework**: [Next.js 15](https://nextjs.org/) with React 19
-- **API Layer**: [tRPC](https://trpc.io) for end-to-end typesafe APIs
-- **Database**: NeonDB (Serverless Postgres) with Drizzle ORM
-- **Authentication**: [Better Auth](https://www.better-auth.com/) with GitHub and Google OAuth providers
-- **State Management**: TanStack Query (React Query) with tRPC integration
-- **Type Safety**: TypeScript
-- **UI Components**:
-  - Radix UI primitives
-  - Tailwind CSS for styling
-  - shadcn/ui component library
-  - Various UI utilities (date-fns, recharts, etc.)
+## ✨ Features
+
+### 🎯 Core Features
+- **📝 Paste Creation**: Create pastes with syntax highlighting for 20+ programming languages
+- **🔗 Shareable Links**: Generate clean, shareable URLs (`domain.com/userId/pasteId`)
+- **👤 User Authentication**: Sign in with GitHub or Google OAuth
+- **📊 Dashboard**: Manage all your pastes in one organized place
+- **🎨 Syntax Highlighting**: Beautiful code formatting with VS Code dark theme
+- **📋 Copy to Clipboard**: One-click copying functionality
+- **👁️ Raw Text View**: Toggle between highlighted and plain text view
+- **✏️ Paste Editing**: Full CRUD operations - edit, delete, and update pastes
+- **🔒 Privacy Controls**: Set pastes as public or private
+- **⏰ Auto Expiration**: Set expiration times (1 hour to 30 days or never)
+- **📱 Mobile Responsive**: Optimized for all device sizes
+- **🎭 Demo Mode**: Interactive demo for visitors without signup
+
+### 🎪 User Experience
+- **🚀 Professional Landing Page**: Compelling marketing page with feature showcase
+- **📈 Real-time Stats**: Character count, line count, and metadata display
+- **🎯 Clean URLs**: SEO-friendly and easy-to-share paste links
+- **💨 Fast Performance**: Built with Next.js 15 and optimized for speed
+- **🔧 Developer-Friendly**: Built by developers, for developers
 
 ## 🛠️ Getting Started
 
-1. Clone this repository:
+### Prerequisites
+- Node.js 18+ and npm
+- A NeonDB account (free tier available)
+- GitHub OAuth App (for authentication)
+- Google OAuth App (for authentication)
+
+### Installation
+
+1. **Clone the repository:**
 ```bash
-git clone <your-repo-url>
-cd <repo-name>
+git clone https://github.com/your-username/paste-link-send.git
+cd paste-link-send
 ```
 
-2. Install dependencies:
+2. **Install dependencies:**
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
 ```
 
-3. Set up your environment variables:
-Create a `.env` file in the root directory with the following variables:
+3. **Set up environment variables:**
+Create a `.env.local` file in the root directory:
 ```env
-DATABASE_URL=your_neon_db_connection_string
-GITHUB_CLIENT_ID=your_github_oauth_client_id
-GITHUB_CLIENT_SECRET=your_github_oauth_client_secret
-GOOGLE_CLIENT_ID=your_google_oauth_client_id
-GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
+# Database
+DATABASE_URL="your_neon_db_connection_string"
+
+# Authentication
+GITHUB_CLIENT_ID="your_github_oauth_client_id"
+GITHUB_CLIENT_SECRET="your_github_oauth_client_secret"
+GOOGLE_CLIENT_ID="your_google_oauth_client_id"
+GOOGLE_CLIENT_SECRET="your_google_oauth_client_secret"
+BETTER_AUTH_SECRET="your_random_secret_key"
+
+# App URL
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
-4. Run the development server:
+4. **Set up the database:**
+```bash
+npm run db:generate  # Generate migrations
+npm run db:migrate   # Apply migrations
+```
+
+5. **Start the development server:**
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. **Open your browser:**
+Visit [http://localhost:3000](http://localhost:3000) to see the application.
+
+### Database Management
+```bash
+npm run db:generate  # Generate new migrations
+npm run db:migrate   # Apply pending migrations
+npm run db:studio    # Open Drizzle Studio (database GUI)
+```
 
 ## 📚 Project Structure
 
 ```
-├── src/
-│   ├── app/               # Next.js app router (pages, layouts, API routes)
-│   ├── components/        # Reusable UI components
-│   │   ├── auth/         # Authentication components
-│   │   └── ui/           # shadcn/ui components
-│   ├── db/               # Database schema and connection
-│   ├── hooks/            # Custom React hooks
-│   ├── lib/              # Utility functions and configurations
-│   ├── providers/        # React context providers
-│   └── trpc/             # tRPC client and server setup
-├── drizzle/              # Database migrations and metadata
-└── package.json          # Project dependencies and scripts
+src/
+├── app/                          # Next.js App Router
+│   ├── page.tsx                 # Landing page
+│   ├── login/page.tsx           # Authentication page
+│   ├── home/page.tsx            # Paste creation page (authenticated)
+│   ├── demo/page.tsx            # Interactive demo page
+│   ├── dashboard/page.tsx       # User paste management
+│   ├── [userId]/[pasteId]/      # Dynamic paste view routes
+│   │   ├── page.tsx            # Paste view page
+│   │   └── edit/page.tsx       # Paste edit page
+│   └── api/                     # API routes
+├── components/                   # Reusable UI components
+│   ├── auth/                    # Authentication components
+│   ├── paste/                   # Paste-specific components
+│   └── ui/                      # shadcn/ui components
+├── db/                          # Database configuration
+│   └── schema.ts                # Database schema definitions
+├── lib/                         # Utility functions
+│   └── auth.ts                  # Authentication utilities
+└── trpc/                        # tRPC setup
+    ├── client/                  # Client-side tRPC
+    └── server/                  # Server-side tRPC routers
 ```
 
-## 🎥 YouTube Walkthroughs
+## 🚀 Deployment
 
-This template is used in the G Can Build YouTube channel walkthroughs. Each walkthrough builds upon this foundation to create various web applications while teaching modern web development concepts.
+### Vercel (Recommended)
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy automatically on every push
 
-Follow along with our walkthroughs to learn:
-- Full-stack web development
-- Modern React patterns and best practices
-- Database design and management
-- Authentication and authorization
-- API development with tRPC
-- Deployment and DevOps
-- And much more!
+### Other Platforms
+This app can be deployed on any platform that supports Next.js:
+- **Netlify**: Full Next.js support
+- **Railway**: Easy database + app deployment
+- **DigitalOcean**: App Platform with database
+- **AWS**: Amplify or custom deployment
 
-## 📦 Key Features
+## 🔮 Future Features & Roadmap
 
-- **Modern React Development**: Next.js 15 with React 19 and Turbopack
-- **Type-Safe APIs**: End-to-end type safety with tRPC
-- **Database**: PostgreSQL with Drizzle ORM and migrations
-- **Authentication**: Better Auth with GitHub and Google OAuth
-- **UI Components**: Complete shadcn/ui component library with Radix UI
-- **Styling**: Tailwind CSS v4 with responsive design
-- **State Management**: TanStack Query for server state
-- **Development Tools**: TypeScript, ESLint, and modern tooling configured
+### 🎯 Planned Enhancements
+- **🔍 Search Functionality**: Search within user's paste history with filters
+- **📄 Pagination Improvements**: Virtual scrolling for large paste collections
+- **📊 Analytics Dashboard**: View counts, popular pastes, and usage statistics
+- **🏷️ Tags & Categories**: Organize pastes with custom tags
+- **👥 Collaboration**: Share pastes with specific users or teams
+- **📁 Folders/Collections**: Group related pastes together
+- **🎨 Custom Themes**: Light/dark mode and custom syntax highlighting themes
+- **📱 Mobile App**: React Native app for mobile paste management
+- **🔄 Version History**: Track paste changes over time
+- **💾 Bulk Operations**: Select multiple pastes for batch actions
+
+### 🛠️ Technical Improvements
+- **⚡ Performance**: Implement code splitting and lazy loading
+- **🔐 Advanced Security**: Rate limiting, spam detection, malware scanning
+- **🌍 Internationalization**: Multi-language support
+- **📈 Monitoring**: Error tracking and performance monitoring
+- **🧪 Testing**: Comprehensive test suite with E2E testing
+- **🔄 Real-time**: Live collaboration and real-time updates
+- **📦 API**: Public API for third-party integrations
+- **🎯 SEO**: Enhanced meta tags and structured data
+
+### 💡 Community Features
+- **👤 User Profiles**: Public profiles with paste showcases
+- **⭐ Favorites**: Bookmark and organize favorite pastes
+- **💬 Comments**: Discussion threads on public pastes
+- **🏆 Leaderboards**: Top contributors and popular content
+- **📢 Sharing**: Social media integration and embed codes
+
+## 🎥 YouTube Series
+
+This project is featured in the **G Can Build** YouTube series where we build it from scratch! Watch the complete walkthrough to learn:
+
+- 🏗️ **Full-Stack Architecture**: Planning and structuring a modern web app
+- 🔧 **Database Design**: Schema creation with Drizzle ORM
+- 🎨 **UI Development**: Building responsive interfaces with shadcn/ui
+- 🔐 **Authentication**: Implementing OAuth with Better Auth
+- 📡 **API Development**: Creating type-safe APIs with tRPC
+- 🚀 **Deployment**: Going from localhost to production
+
+**📺 [Watch the Series](https://www.youtube.com/@GeorgeLe)**
 
 ## 🤝 Contributing
 
-Feel free to use this template for your own projects or contribute improvements. Issues and pull requests are welcome!
+Contributions are welcome! Whether it's:
+
+- 🐛 **Bug Reports**: Found an issue? Let us know!
+- ✨ **Feature Requests**: Ideas for improvements
+- 📖 **Documentation**: Help improve the docs
+- 🔧 **Code Contributions**: Submit a PR with improvements
+
+### Getting Started with Contributing
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 API Documentation
+
+### tRPC Routes
+- **`paste.create`**: Create a new paste
+- **`paste.getById`**: Retrieve paste by ID
+- **`paste.getByUserAndPasteId`**: Get paste by user and paste ID (for URL routing)
+- **`paste.getUserPastes`**: Get user's paste history with pagination
+- **`paste.update`**: Update existing paste (owner only)
+- **`paste.delete`**: Delete paste (owner only)
+
+### Database Schema
+- **Users**: Managed by Better Auth
+- **Pastes**: Core entity with content, metadata, and relationships
+- **Sessions**: Authentication session management
 
 ## 📝 License
 
-This project is open source and available under the MIT license.
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- **Next.js Team**: For the amazing React framework
+- **Vercel**: For seamless deployment platform
+- **shadcn/ui**: For beautiful, accessible UI components
+- **Drizzle Team**: For the excellent TypeScript ORM
+- **Better Auth**: For modern authentication solutions
 
 ---
 
-Built with ❤️ by G Can Build
+**Built with ❤️ by G Le | Follow the journey on [YouTube](https://www.youtube.com/@GeorgeLe)**
+
+---
+
+⭐ **Star this repo if you found it helpful!** ⭐
